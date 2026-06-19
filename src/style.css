@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Chakra+Petch:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Synthwave / neo-tokyo palette */
+  --bg: #07010f;
+  --panel: rgba(13, 5, 26, 0.82);
+  --panel-border: #3a1d5c;
+  --text: #eaf2ff;
+  --muted: #9a86c8;
+
+  /* neon signals */
+  --neon-pink: #ff2e97;
+  --neon-cyan: #00f0ff;
+  --neon-purple: #b14bff;
+  --neon-yellow: #ffe066;
+
+  /* legacy aliases used across components */
+  --accent: var(--neon-cyan);
+  --accent-2: var(--neon-pink);
+
+  --font-display: 'Orbitron', system-ui, sans-serif;
+  --font-ui: 'Chakra Petch', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--font-ui);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+/* custom neon scrollbar for the panel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--neon-pink), var(--neon-purple));
+  border-radius: 8px;
+}
