@@ -1,57 +1,20 @@
-# TerraFlow ▸ Neo-Tokyo Elevation Synth
+# Shift Coastal Technologies — Stealth Web Presence
 
-Turn any lon/lat extent into an interactive 3D elevation model with animated water,
-wrapped in a **synthwave / neo-Tokyo** aesthetic — neon grid terrain, a striped retro
-sun, reflective neon water, and a bloom glow. Built with **Vue 3 + Vite + three.js**.
+Bold deep-tech stealth launch site for **Shift Coastal Technologies**, built on a **Tactical Maritime Synth** visual engine (Vue 3 + Vite + lazy-loaded Three.js).
 
-![stack](https://img.shields.io/badge/Vue-3-42b883) ![stack](https://img.shields.io/badge/Vite-6-646cff) ![stack](https://img.shields.io/badge/three.js-r171-000)
+## Highlights
 
-## What it does
+- **Sub-100 KB Critical First Paint**: The entire narrative UI, interactive SVG sensor-fusion scope, edge-to-cloud link simulator, and briefing terminal ship in the initial shell while the Three.js WebGL seascape loads asynchronously in a separate chunk.
+- **100% Procedural 3D Littoral Archipelago (< 1 MB total build)**: Generates an unlabelled coastal fjord, barrier island chain, submerged shoals, reflective dark ocean surface, autonomous patrol vector, radar/sonar sweeps, dark-contact optical cueing, and edge-to-cloud relay arcs purely from procedural math—zero heavy textures, zero external tile calls, well under the 5 MB budget.
+- **Interactive Capability Teasers**:
+  - **6-Modality Perception & Navigation Matrix**: Interactive PPI fusion scope showcasing marine & 4D Doppler radar, forward-looking sonar, 3D LiDAR clustering, transponder pairing / dark-contact isolation, auto-cued electro-optics, and COLREGs guidance.
+  - **Edge-to-Cloud Link Condition Simulator**: Live topology toggle (`Link Nominal`, `Contested / Blackout`, `Reconnected — Delta Sync`) synchronized with the 3D relay arcs.
+  - **Confidential Briefing Terminal**: Dedicated tracks for Investors, Strategic Partners, and Engineering Talent with zero-tracker `mailto` launch and one-click clipboard copy.
 
-1. You give it a bounding box in degrees (`west, south, east, north`) — or pick a preset.
-2. It fetches **free, no-API-key elevation tiles** and decodes them into a heightfield.
-3. It builds a displaced mesh in three.js with a hypsometric colour ramp, sky-based
-   image lighting, a sun key light, and a reflective animated **water surface** whose
-   level you can raise to flood the terrain.
-
-## Elevation source
-
-[AWS Terrarium terrain tiles](https://registry.opendata.aws/terrain-tiles/) —
-`s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png`. These are the open
-Mapzen/Nextzen DEM tiles (SRTM, ASTER, NED, …) hosted on the AWS Open Data registry.
-They're free, need no API key, and serve with `Access-Control-Allow-Origin: *` so the
-browser can read the pixels directly. Elevation is encoded per-pixel as
-`R*256 + G + B/256 - 32768` metres.
-
-## Run it
+## Development
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # production bundle in dist/
+npm run build    # production build in dist/
 ```
-
-## Controls
-
-- **Drag** to orbit · **scroll** to zoom · **right-drag** to pan
-- **Water level** slider — flood the terrain (defaults to sea level for coastal areas)
-- **Vertical exaggeration** — amplify relief 1×–8×
-- **Detail** — grid resolution / tile budget
-- **Show water** / **Neon grid** toggles
-
-## How it's wired
-
-| File | Responsibility |
-|------|----------------|
-| `src/lib/elevation.js` | Web-Mercator tile math, auto zoom selection, tile fetch + stitch, RGB→metres decode, grid resampling |
-| `src/components/TerrainViewer.vue` | three.js scene: terrain mesh, colour ramp, `Sky` + PMREM environment, `Water`, `OrbitControls` |
-| `src/App.vue` | Control panel, presets, state, and wiring to the viewer |
-
-### Notes
-
-- Zoom is auto-selected to keep the request within a tile budget, so large extents come
-  back at lower resolution rather than failing.
-- Horizontal scale is real (metres → world units preserving aspect); the vertical
-  exaggeration is applied on top so relief is readable.
-- Water is a single flat plane, so "water level" floods everything below it — great for
-  coastlines and calderas, approximate for inland basins.
