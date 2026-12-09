@@ -1,24 +1,32 @@
 :root {
-  /* Tactical Maritime Synth palette */
-  --bg: #040610;
-  --bg-deep: #02030a;
-  --panel: rgba(8, 12, 26, 0.78);
-  --panel-strong: rgba(7, 10, 22, 0.9);
-  --panel-border: rgba(0, 240, 255, 0.22);
-  --panel-border-violet: rgba(139, 92, 246, 0.32);
+  /* Official Shift Coastal Brand Palette */
+  --bg: #02080d;
+  --bg-deep: #020607;
+  --shift-ink: #03141f;
+  --panel: rgba(5, 18, 30, 0.76);
+  --panel-strong: rgba(3, 14, 24, 0.9);
+  --panel-border: rgba(150, 230, 235, 0.18);
+  --panel-border-blue: rgba(86, 175, 222, 0.28);
 
-  --text: #eaf4ff;
-  --text-soft: #b9cae6;
-  --muted: #7c90b8;
+  --text: #ffffff;
+  --text-ice: #edf7ff;
+  --text-soft: rgba(228, 240, 247, 0.84);
+  --muted: rgba(166, 216, 230, 0.68);
 
-  /* Tactical neon signals */
-  --neon-cyan: #00f0ff;
-  --neon-blue: #2b7bff;
-  --neon-violet: #8b5cf6;
-  --neon-purple: #b14bff;
-  --neon-alert: #ff2e97; /* restrained high-priority dark-contact / anomaly signal */
-  --neon-amber: #ffe066;
-  --neon-emerald: #10f5a0;
+  /* Brand & Maritime Tactical Signals */
+  --shift-cyan: #58dfff;
+  --shift-cyan-bright: #8df3ff;
+  --shift-blue: #177eb8;
+  --shift-steel: #56afde;
+  --shift-sky: #76b8e8;
+
+  /* Semantic Console Signals */
+  --neon-cyan: var(--shift-cyan);
+  --neon-blue: var(--shift-blue);
+  --neon-steel: var(--shift-steel);
+  --neon-emerald: #3ee08a;
+  --neon-amber: #ffc14d;
+  --neon-alert: #ff5d5d;
 
   --font-display: 'Orbitron', system-ui, sans-serif;
   --font-ui: 'Chakra Petch', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -46,8 +54,8 @@ body {
   min-height: 100vh;
   width: 100%;
   background:
-    radial-gradient(1100px 600px at 72% 18%, rgba(0, 240, 255, 0.08), transparent 65%),
-    radial-gradient(900px 540px at 20% 60%, rgba(139, 92, 246, 0.09), transparent 65%),
+    radial-gradient(1100px 600px at 72% 16%, rgba(88, 223, 255, 0.08), transparent 64%),
+    radial-gradient(920px 540px at 18% 58%, rgba(23, 126, 184, 0.11), transparent 66%),
     var(--bg);
   color: var(--text);
   overflow-x: hidden;
@@ -60,42 +68,42 @@ body {
   width: 100%;
 }
 
-/* Custom tactical neon scrollbar */
+/* Custom Shift Coastal scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(4, 6, 16, 0.9);
+  background: rgba(2, 8, 13, 0.94);
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--neon-cyan), var(--neon-violet));
+  background: linear-gradient(180deg, var(--shift-cyan), var(--shift-blue));
   border-radius: 6px;
 }
 
-/* Reusable scanline tactical glass card */
+/* Shift Coastal tactical glass card with subtle scanlines & top-left ice sheen */
 .synth-card {
   position: relative;
   background:
+    radial-gradient(circle at top left, rgba(120, 220, 255, 0.09) 0%, transparent 54%),
     repeating-linear-gradient(
       0deg,
-      rgba(0, 240, 255, 0.028) 0px,
-      rgba(0, 240, 255, 0.028) 1px,
+      rgba(150, 210, 220, 0.025) 0px,
+      rgba(150, 210, 220, 0.025) 1px,
       transparent 1px,
-      transparent 3px
+      transparent 4px
     ),
-    var(--panel);
+    linear-gradient(180deg, rgba(6, 19, 31, 0.78) 0%, rgba(3, 12, 21, 0.82) 100%);
   border: 1px solid var(--panel-border);
-  border-radius: 14px;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  border-radius: 12px;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
   box-shadow:
-    0 0 0 1px rgba(139, 92, 246, 0.1),
-    0 18px 48px rgba(0, 0, 0, 0.62),
-    0 0 32px rgba(0, 240, 255, 0.07),
-    inset 0 0 28px rgba(0, 240, 255, 0.04);
+    0 22px 58px rgba(0, 0, 0, 0.56),
+    0 0 28px rgba(23, 126, 184, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
-/* Tactical corner bracket accents */
+/* Tactical corner bracket accents in Shift Cyan & Maritime Steel Blue */
 .hud-corners::before,
 .hud-corners::after {
   content: '';
@@ -108,15 +116,15 @@ body {
 .hud-corners::before {
   top: -1px;
   left: -1px;
-  border-top: 2px solid var(--neon-cyan);
-  border-left: 2px solid var(--neon-cyan);
+  border-top: 2px solid var(--shift-cyan);
+  border-left: 2px solid var(--shift-cyan);
   border-top-left-radius: 4px;
 }
 .hud-corners::after {
   bottom: -1px;
   right: -1px;
-  border-bottom: 2px solid var(--neon-violet);
-  border-right: 2px solid var(--neon-violet);
+  border-bottom: 2px solid var(--shift-steel);
+  border-right: 2px solid var(--shift-steel);
   border-bottom-right-radius: 4px;
 }
 
@@ -133,7 +141,7 @@ select {
 }
 
 ::selection {
-  background: rgba(0, 240, 255, 0.25);
+  background: rgba(88, 223, 255, 0.26);
   color: #ffffff;
 }
 

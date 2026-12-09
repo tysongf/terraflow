@@ -1,17 +1,12 @@
 <template>
-  <div class="site-shell" :class="{ 'orbit-active': sceneInteractive }">
-    <!-- Lazy-loaded 3D Tactical Maritime Synth Seascape -->
+  <div class="site-shell">
+    <!-- Lazy-loaded 3D Shift Coastal Seascape -->
     <Suspense>
       <CoastalScene
         v-if="mountScene"
         :scroll-progress="scrollProgress"
         :active-section="activeSection"
-        :interactive="sceneInteractive"
-        :show-grid="showGrid"
-        :show-water="showWater"
-        :show-sensors="showSensors"
         :link-mode="linkMode"
-        :seed="sectorSeed"
         @telemetry="onTelemetry"
       />
     </Suspense>
@@ -26,18 +21,18 @@
           <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <path
               d="M6 28L20 6L34 28L20 22.5L6 28Z"
-              stroke="#00f0ff"
+              stroke="#58dfff"
               stroke-width="2.2"
               stroke-linejoin="round"
-              fill="rgba(0,240,255,0.14)"
+              fill="rgba(88,223,255,0.16)"
             />
             <path
               d="M5 34C10.5 31 15.5 31 20 34C24.5 37 29.5 37 35 34"
-              stroke="#8b5cf6"
+              stroke="#177eb8"
               stroke-width="2"
               stroke-linecap="round"
             />
-            <circle cx="20" cy="15" r="1.9" fill="#ff2e97" />
+            <circle cx="20" cy="15" r="1.9" fill="#8df3ff" />
           </svg>
           <div class="brand-text">
             <span class="brand-name">SHIFT <em>COASTAL</em></span>
@@ -67,16 +62,8 @@
       </div>
     </header>
 
-    <!-- Banner shown when visitor unlocks Free 3D Orbit mode -->
-    <transition name="fade">
-      <div v-if="sceneInteractive" class="orbit-banner synth-card">
-        <span>3D SECTOR ORBIT ACTIVE — Drag to orbit · Scroll to zoom · Right-drag to pan</span>
-        <button type="button" @click="sceneInteractive = false">Exit Orbit (Esc)</button>
-      </div>
-    </transition>
-
     <!-- Main Single-Page Narrative -->
-    <main class="narrative" :class="{ muted: sceneInteractive }">
+    <main class="narrative">
       <!-- 0. HERO -->
       <section id="hero" data-section="0" class="section hero-section">
         <div class="container">
@@ -301,50 +288,6 @@
         </div>
       </div>
     </footer>
-
-    <!-- Floating Collapsible Tactical 3D Seascape HUD -->
-    <aside class="scene-hud synth-card" aria-label="3D Seascape Controls">
-      <button
-        type="button"
-        class="hud-toggle-head"
-        :aria-expanded="hudOpen"
-        @click="hudOpen = !hudOpen"
-      >
-        <span class="hud-dot"></span>
-        <span>SEASCAPE HUD</span>
-        <i>{{ hudOpen ? '▾' : '▴' }}</i>
-      </button>
-
-      <div v-if="hudOpen" class="hud-body">
-        <button
-          type="button"
-          class="hud-orbit-btn"
-          :class="{ active: sceneInteractive }"
-          @click="sceneInteractive = !sceneInteractive"
-        >
-          {{ sceneInteractive ? 'Lock Scroll Camera' : 'Unlock Free 3D Orbit' }}
-        </button>
-
-        <div class="hud-switches">
-          <label>
-            <input v-model="showGrid" type="checkbox" />
-            <span>Neon Grid</span>
-          </label>
-          <label>
-            <input v-model="showSensors" type="checkbox" />
-            <span>Sensors &amp; Sync</span>
-          </label>
-          <label>
-            <input v-model="showWater" type="checkbox" />
-            <span>Ocean Surface</span>
-          </label>
-        </div>
-
-        <button type="button" class="hud-seed-btn" @click="regenerateSector">
-          Synthesize New Archipelago ↻
-        </button>
-      </div>
-    </aside>
   </div>
 </template>
 
@@ -361,14 +304,7 @@ const mountScene = ref(false)
 const scrollProgress = ref(0)
 const activeSection = ref(0)
 const isScrolled = ref(false)
-
-const sceneInteractive = ref(false)
-const hudOpen = ref(false)
-const showGrid = ref(true)
-const showWater = ref(true)
-const showSensors = ref(true)
 const linkMode = ref('nominal')
-const sectorSeed = ref(4917)
 
 const telemetry = reactive({
   heading: '042',
@@ -400,7 +336,7 @@ const missions = [
   {
     code: 'PROFILE 03',
     domain: 'CONTESTED LINKS',
-    accent: 'violet',
+    accent: 'steel',
     title: 'Disconnected & Contested-Link Operations',
     description:
       'Uninterrupted autonomous execution and local edge command inside RF shadows or denied spectrum, followed by automatic versioned bidirectional cloud merge when links recover.',
@@ -432,21 +368,11 @@ function onTelemetry(data) {
   telemetry.depthMeters = data.depthMeters
 }
 
-function regenerateSector() {
-  sectorSeed.value = Math.floor(1000 + Math.random() * 8999)
-}
-
 function handleScroll() {
   const scrollTop = window.scrollY || document.documentElement.scrollTop || 0
   const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
   scrollProgress.value = Math.min(1, Math.max(0, scrollTop / maxScroll))
   isScrolled.value = scrollTop > 28
-}
-
-function handleKeydown(e) {
-  if (e.key === 'Escape' && sceneInteractive.value) {
-    sceneInteractive.value = false
-  }
 }
 
 let sectionObserver = null
@@ -455,7 +381,6 @@ onMounted(() => {
   handleScroll()
   window.addEventListener('scroll', handleScroll, { passive: true })
   window.addEventListener('resize', handleScroll, { passive: true })
-  window.addEventListener('keydown', handleKeydown)
 
   // Defer WebGL bundle mount until after first paint so initial UI renders in <1 frame
   requestAnimationFrame(() => {
@@ -481,7 +406,6 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', handleScroll)
   window.removeEventListener('resize', handleScroll)
-  window.removeEventListener('keydown', handleKeydown)
   sectionObserver?.disconnect()
 })
 </script>
@@ -498,13 +422,8 @@ onBeforeUnmount(() => {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 55% 38%, rgba(4, 6, 16, 0.16) 0%, rgba(4, 6, 16, 0.72) 88%),
-    linear-gradient(180deg, rgba(4, 6, 16, 0.68) 0%, rgba(4, 6, 16, 0.32) 26%, rgba(4, 6, 16, 0.72) 100%);
-  transition: opacity 0.3s ease;
-}
-
-.site-shell.orbit-active .vignette-layer {
-  opacity: 0.15;
+    radial-gradient(circle at 55% 38%, rgba(2, 8, 13, 0.16) 0%, rgba(2, 8, 13, 0.72) 88%),
+    linear-gradient(180deg, rgba(2, 8, 13, 0.68) 0%, rgba(2, 8, 13, 0.3) 28%, rgba(2, 8, 13, 0.74) 100%);
 }
 
 /* Top Navigation */
@@ -523,10 +442,10 @@ onBeforeUnmount(() => {
 }
 
 .topbar.scrolled {
-  background: rgba(5, 8, 20, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom-color: rgba(0, 240, 255, 0.18);
+  background: rgba(3, 14, 23, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: rgba(150, 230, 235, 0.18);
 }
 
 .topbar-inner {
@@ -548,7 +467,7 @@ onBeforeUnmount(() => {
   width: 34px;
   height: 34px;
   flex-shrink: 0;
-  filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.45));
+  filter: drop-shadow(0 0 8px rgba(88, 223, 255, 0.42));
 }
 
 .brand-text {
@@ -567,8 +486,8 @@ onBeforeUnmount(() => {
 
 .brand-name em {
   font-style: normal;
-  color: var(--neon-cyan);
-  text-shadow: 0 0 12px rgba(0, 240, 255, 0.55);
+  color: var(--shift-cyan);
+  text-shadow: 0 0 12px rgba(88, 223, 255, 0.48);
 }
 
 .brand-sub {
@@ -595,7 +514,7 @@ onBeforeUnmount(() => {
 }
 
 .nav-links a:hover {
-  color: var(--neon-cyan);
+  color: var(--shift-cyan);
 }
 
 .topbar-right {
@@ -610,12 +529,12 @@ onBeforeUnmount(() => {
   gap: 7px;
   padding: 6px 11px;
   border-radius: 999px;
-  background: rgba(7, 12, 28, 0.78);
-  border: 1px solid rgba(0, 240, 255, 0.22);
+  background: rgba(3, 16, 26, 0.8);
+  border: 1px solid rgba(150, 230, 235, 0.22);
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.7px;
-  color: var(--neon-cyan);
+  color: var(--shift-cyan);
   font-variant-numeric: tabular-nums;
 }
 
@@ -639,15 +558,15 @@ onBeforeUnmount(() => {
 }
 
 .sep {
-  color: rgba(124, 144, 184, 0.5);
+  color: rgba(150, 210, 220, 0.42);
 }
 
 .nav-cta {
   padding: 8px 15px;
   border-radius: 8px;
-  background: rgba(0, 240, 255, 0.12);
-  border: 1px solid rgba(0, 240, 255, 0.48);
-  color: var(--neon-cyan);
+  background: rgba(88, 223, 255, 0.12);
+  border: 1px solid rgba(88, 223, 255, 0.46);
+  color: var(--shift-cyan);
   font-family: var(--font-display);
   font-size: 10.5px;
   font-weight: 700;
@@ -657,49 +576,15 @@ onBeforeUnmount(() => {
 }
 
 .nav-cta:hover {
-  background: var(--neon-cyan);
-  color: #030712;
-  box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
-}
-
-/* Free Orbit Banner */
-.orbit-banner {
-  position: fixed;
-  top: 76px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 45;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 16px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--neon-cyan);
-  border-color: var(--neon-cyan);
-}
-
-.orbit-banner button {
-  padding: 5px 11px;
-  border-radius: 6px;
-  border: 1px solid var(--neon-cyan);
-  background: rgba(0, 240, 255, 0.16);
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  cursor: pointer;
+  background: var(--shift-cyan);
+  color: var(--shift-ink);
+  box-shadow: 0 0 18px rgba(88, 223, 255, 0.42);
 }
 
 /* Narrative Sections */
 .narrative {
   position: relative;
   z-index: 5;
-  transition: opacity 0.28s ease;
-}
-
-.narrative.muted {
-  opacity: 0.08;
-  pointer-events: none;
 }
 
 .container {
@@ -731,12 +616,12 @@ onBeforeUnmount(() => {
   gap: 9px;
   padding: 6px 13px;
   border-radius: 999px;
-  background: rgba(8, 13, 30, 0.82);
-  border: 1px solid rgba(0, 240, 255, 0.32);
+  background: rgba(4, 17, 28, 0.84);
+  border: 1px solid rgba(88, 223, 255, 0.32);
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 1.4px;
-  color: var(--neon-cyan);
+  color: var(--shift-cyan);
   margin-bottom: 22px;
 }
 
@@ -744,8 +629,8 @@ onBeforeUnmount(() => {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--neon-alert);
-  box-shadow: 0 0 10px var(--neon-alert);
+  background: var(--shift-cyan);
+  box-shadow: 0 0 10px var(--shift-cyan);
 }
 
 .hero-title {
@@ -757,17 +642,17 @@ onBeforeUnmount(() => {
   letter-spacing: 1.6px;
   text-transform: uppercase;
   color: var(--text);
-  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.72);
 }
 
 .hero-title span {
   display: block;
   margin-top: 4px;
-  background: linear-gradient(90deg, var(--neon-cyan) 0%, #67e8f9 45%, #c084fc 100%);
+  background: linear-gradient(90deg, var(--shift-cyan-bright) 0%, var(--shift-cyan) 50%, var(--shift-sky) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 22px rgba(0, 240, 255, 0.25));
+  filter: drop-shadow(0 0 22px rgba(88, 223, 255, 0.24));
 }
 
 .hero-lead {
@@ -791,16 +676,16 @@ onBeforeUnmount(() => {
   align-items: center;
   padding: 14px 24px;
   border-radius: 10px;
-  background: linear-gradient(90deg, var(--neon-cyan), #38bdf8, var(--neon-violet));
-  color: #030712;
+  background: linear-gradient(90deg, var(--shift-cyan-bright), var(--shift-cyan), var(--shift-steel));
+  color: var(--shift-ink);
   font-family: var(--font-display);
   font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 1.6px;
   text-transform: uppercase;
   box-shadow:
-    0 0 24px rgba(0, 240, 255, 0.36),
-    0 0 24px rgba(139, 92, 246, 0.24);
+    0 0 24px rgba(88, 223, 255, 0.3),
+    0 0 24px rgba(23, 126, 184, 0.22);
   transition:
     transform 0.16s ease,
     filter 0.16s ease;
@@ -808,7 +693,7 @@ onBeforeUnmount(() => {
 
 .cta-primary:hover {
   transform: translateY(-2px);
-  filter: brightness(1.1);
+  filter: brightness(1.08);
 }
 
 .cta-ghost {
@@ -816,8 +701,8 @@ onBeforeUnmount(() => {
   align-items: center;
   padding: 14px 22px;
   border-radius: 10px;
-  background: rgba(8, 13, 30, 0.78);
-  border: 1px solid rgba(0, 240, 255, 0.36);
+  background: rgba(4, 17, 28, 0.78);
+  border: 1px solid rgba(88, 223, 255, 0.36);
   color: var(--text);
   font-family: var(--font-display);
   font-size: 12.5px;
@@ -831,8 +716,8 @@ onBeforeUnmount(() => {
 }
 
 .cta-ghost:hover {
-  border-color: var(--neon-cyan);
-  background: rgba(0, 240, 255, 0.12);
+  border-color: var(--shift-cyan);
+  background: rgba(88, 223, 255, 0.12);
 }
 
 .hero-pillars {
@@ -850,7 +735,7 @@ onBeforeUnmount(() => {
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 1.2px;
-  color: var(--neon-cyan);
+  color: var(--shift-cyan);
   margin-bottom: 6px;
 }
 
@@ -880,7 +765,7 @@ onBeforeUnmount(() => {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 1.8px;
-  color: var(--neon-cyan);
+  color: var(--shift-cyan);
   margin-bottom: 8px;
 }
 
@@ -917,7 +802,7 @@ onBeforeUnmount(() => {
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 1.3px;
-  color: #c4b5fd;
+  color: var(--shift-sky);
   margin-bottom: 8px;
 }
 
@@ -939,8 +824,8 @@ onBeforeUnmount(() => {
   margin-top: auto;
   padding: 12px 14px;
   border-radius: 9px;
-  background: rgba(0, 240, 255, 0.06);
-  border: 1px solid rgba(0, 240, 255, 0.2);
+  background: rgba(88, 223, 255, 0.06);
+  border: 1px solid rgba(88, 223, 255, 0.22);
 }
 
 .th-answer span {
@@ -948,7 +833,7 @@ onBeforeUnmount(() => {
   font-family: var(--font-mono);
   font-size: 9.5px;
   letter-spacing: 1.2px;
-  color: var(--neon-cyan);
+  color: var(--shift-cyan);
   margin-bottom: 3px;
 }
 
@@ -968,7 +853,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 24px;
   flex-wrap: wrap;
-  border-color: rgba(168, 85, 247, 0.38);
+  border-color: rgba(86, 175, 222, 0.36);
 }
 
 .sh-left {
@@ -982,9 +867,9 @@ onBeforeUnmount(() => {
   letter-spacing: 1.3px;
   padding: 3px 9px;
   border-radius: 5px;
-  color: #e9d5ff;
-  background: rgba(168, 85, 247, 0.14);
-  border: 1px solid rgba(168, 85, 247, 0.4);
+  color: var(--text-ice);
+  background: rgba(86, 175, 222, 0.16);
+  border: 1px solid rgba(86, 175, 222, 0.42);
   margin-bottom: 8px;
 }
 
@@ -1010,8 +895,8 @@ onBeforeUnmount(() => {
 .sh-metrics div {
   padding: 10px 14px;
   border-radius: 9px;
-  background: rgba(4, 7, 18, 0.78);
-  border: 1px solid rgba(0, 240, 255, 0.16);
+  background: rgba(2, 10, 17, 0.8);
+  border: 1px solid rgba(150, 230, 235, 0.16);
 }
 
 .sh-metrics span {
@@ -1025,7 +910,7 @@ onBeforeUnmount(() => {
 
 .sh-metrics b {
   font-size: 12.5px;
-  color: var(--neon-cyan);
+  color: var(--shift-cyan);
 }
 
 .missions-grid {
@@ -1045,7 +930,7 @@ onBeforeUnmount(() => {
 
 .mission-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(0, 240, 255, 0.42);
+  border-color: rgba(88, 223, 255, 0.42);
 }
 
 .mc-top {
@@ -1069,27 +954,27 @@ onBeforeUnmount(() => {
   letter-spacing: 0.9px;
   padding: 3px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 240, 255, 0.35);
-  color: var(--neon-cyan);
-  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(88, 223, 255, 0.36);
+  color: var(--shift-cyan);
+  background: rgba(88, 223, 255, 0.08);
 }
 
 .mc-pill.alert {
-  border-color: rgba(255, 46, 151, 0.45);
+  border-color: rgba(255, 93, 93, 0.45);
   color: var(--neon-alert);
-  background: rgba(255, 46, 151, 0.1);
+  background: rgba(255, 93, 93, 0.1);
 }
 
 .mc-pill.emerald {
-  border-color: rgba(16, 245, 160, 0.4);
+  border-color: rgba(62, 224, 138, 0.4);
   color: var(--neon-emerald);
-  background: rgba(16, 245, 160, 0.08);
+  background: rgba(62, 224, 138, 0.08);
 }
 
-.mc-pill.violet {
-  border-color: rgba(168, 85, 247, 0.45);
-  color: #d8b4fe;
-  background: rgba(168, 85, 247, 0.1);
+.mc-pill.steel {
+  border-color: rgba(86, 175, 222, 0.45);
+  color: var(--shift-sky);
+  background: rgba(86, 175, 222, 0.12);
 }
 
 .mission-card h3 {
@@ -1118,8 +1003,8 @@ onBeforeUnmount(() => {
   font-size: 10px;
   padding: 3px 8px;
   border-radius: 5px;
-  background: rgba(4, 8, 20, 0.85);
-  border: 1px solid rgba(0, 240, 255, 0.15);
+  background: rgba(2, 11, 18, 0.88);
+  border: 1px solid rgba(150, 230, 235, 0.15);
   color: var(--text-soft);
 }
 
@@ -1128,8 +1013,8 @@ onBeforeUnmount(() => {
   position: relative;
   z-index: 5;
   padding: 28px 0 42px;
-  border-top: 1px solid rgba(0, 240, 255, 0.14);
-  background: rgba(3, 5, 14, 0.82);
+  border-top: 1px solid rgba(150, 230, 235, 0.15);
+  background: rgba(2, 7, 12, 0.86);
   backdrop-filter: blur(10px);
 }
 
@@ -1170,119 +1055,7 @@ onBeforeUnmount(() => {
 }
 
 .foot-meta a {
-  color: var(--neon-cyan);
-}
-
-/* Floating Collapsible Seascape HUD */
-.scene-hud {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 45;
-  width: 224px;
-  padding: 10px 12px;
-  border-color: rgba(0, 240, 255, 0.32);
-}
-
-.hud-toggle-head {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 2px 2px;
-  background: transparent;
-  border: none;
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 1.2px;
-  cursor: pointer;
-}
-
-.hud-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--neon-cyan);
-  box-shadow: 0 0 8px var(--neon-cyan);
-}
-
-.hud-toggle-head i {
-  font-style: normal;
-  color: var(--neon-cyan);
-  margin-left: auto;
-}
-
-.hud-body {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(0, 240, 255, 0.16);
-  display: grid;
-  gap: 10px;
-}
-
-.hud-orbit-btn {
-  width: 100%;
-  padding: 7px 10px;
-  border-radius: 7px;
-  border: 1px solid rgba(0, 240, 255, 0.4);
-  background: rgba(0, 240, 255, 0.1);
-  color: var(--neon-cyan);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.hud-orbit-btn.active {
-  background: var(--neon-cyan);
-  color: #030712;
-}
-
-.hud-switches {
-  display: grid;
-  gap: 6px;
-}
-
-.hud-switches label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--text-soft);
-  cursor: pointer;
-}
-
-.hud-switches input {
-  accent-color: var(--neon-cyan);
-}
-
-.hud-seed-btn {
-  width: 100%;
-  padding: 6px 8px;
-  border-radius: 6px;
-  border: 1px solid rgba(139, 92, 246, 0.38);
-  background: rgba(139, 92, 246, 0.1);
-  color: #e9d5ff;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  cursor: pointer;
-}
-
-.hud-seed-btn:hover {
-  border-color: var(--neon-cyan);
-  color: var(--neon-cyan);
-}
-
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.2s ease;
-}
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
+  color: var(--shift-cyan);
 }
 
 @media (max-width: 1024px) {
@@ -1307,11 +1080,6 @@ onBeforeUnmount(() => {
   }
   .section {
     padding: 76px 0;
-  }
-  .scene-hud {
-    right: 12px;
-    bottom: 12px;
-    width: 190px;
   }
 }
 </style>

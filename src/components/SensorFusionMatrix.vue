@@ -38,24 +38,24 @@
         <svg viewBox="0 0 420 290" class="scope-svg" aria-label="Tactical sensor fusion visualization">
           <defs>
             <radialGradient id="scopeGlow" cx="50%" cy="56%" r="52%">
-              <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.14" />
-              <stop offset="65%" stop-color="#8b5cf6" stop-opacity="0.05" />
-              <stop offset="100%" stop-color="#040610" stop-opacity="0" />
+              <stop offset="0%" stop-color="#58dfff" stop-opacity="0.14" />
+              <stop offset="65%" stop-color="#177eb8" stop-opacity="0.07" />
+              <stop offset="100%" stop-color="#02080d" stop-opacity="0" />
             </radialGradient>
             <linearGradient id="sonarGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stop-color="#10f5a0" stop-opacity="0.34" />
-              <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.02" />
+              <stop offset="0%" stop-color="#3ee08a" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#58dfff" stop-opacity="0.02" />
             </linearGradient>
             <linearGradient id="radarCone" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.32" />
-              <stop offset="100%" stop-color="#00f0ff" stop-opacity="0" />
+              <stop offset="0%" stop-color="#58dfff" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#58dfff" stop-opacity="0" />
             </linearGradient>
           </defs>
 
           <rect width="420" height="290" fill="url(#scopeGlow)" />
 
           <!-- Range rings & bearing crosshairs centered on ownship (210, 175) -->
-          <g stroke="rgba(0, 240, 255, 0.16)" stroke-width="1" fill="none">
+          <g stroke="rgba(150, 230, 235, 0.16)" stroke-width="1" fill="none">
             <circle cx="210" cy="175" r="46" />
             <circle cx="210" cy="175" r="92" />
             <circle cx="210" cy="175" r="138" stroke-dasharray="3 4" />
@@ -71,11 +71,11 @@
             <path
               d="M 38 62 Q 86 98 78 152 T 62 248"
               fill="none"
-              stroke="#8b5cf6"
+              stroke="#56afde"
               stroke-width="2"
               stroke-dasharray="2 5"
             />
-            <g fill="#a855f7">
+            <g fill="#76b8e8">
               <circle cx="52" cy="76" r="2.2" />
               <circle cx="66" cy="92" r="2.4" />
               <circle cx="77" cy="114" r="2.2" />
@@ -87,7 +87,7 @@
               <circle cx="338" cy="126" r="2.3" />
               <circle cx="345" cy="156" r="2.5" />
             </g>
-            <text x="44" y="52" class="svg-lbl violet">3D SHORELINE CLUSTERS</text>
+            <text x="44" y="52" class="svg-lbl steel">3D SHORELINE CLUSTERS</text>
           </g>
 
           <!-- Forward-looking sonar cone + uncharted submerged rock pinnacle -->
@@ -96,14 +96,13 @@
             :class="{ emphasized: current.id === 'sonar' || current.id === 'colregs' }"
           >
             <path d="M 210 175 L 166 72 A 112 112 0 0 1 254 72 Z" fill="url(#sonarGrad)" />
-            <!-- Submerged rock return -->
             <polygon
               points="196,98 206,90 215,99 205,107"
-              fill="rgba(255, 224, 102, 0.25)"
-              stroke="#ffe066"
+              fill="rgba(255, 193, 77, 0.25)"
+              stroke="#ffc14d"
               stroke-width="1.6"
             />
-            <circle cx="205" cy="99" r="13" fill="none" stroke="#ffe066" stroke-width="1" stroke-dasharray="2 2" />
+            <circle cx="205" cy="99" r="13" fill="none" stroke="#ffc14d" stroke-width="1" stroke-dasharray="2 2" />
             <text x="128" y="64" class="svg-lbl amber">SUB-SURFACE PINNACLE (-5.4M)</text>
           </g>
 
@@ -112,7 +111,7 @@
             <path
               d="M 210 250 L 210 175 C 210 136, 244 122, 242 84 C 240 54, 222 36, 218 22"
               fill="none"
-              stroke="#10f5a0"
+              stroke="#3ee08a"
               stroke-width="2.2"
               stroke-dasharray="5 4"
             />
@@ -126,12 +125,12 @@
           >
             <g class="radar-rotor">
               <path d="M 210 175 L 210 37 A 138 138 0 0 1 312 82 Z" fill="url(#radarCone)" />
-              <line x1="210" y1="175" x2="210" y2="37" stroke="#00f0ff" stroke-width="1.4" stroke-opacity="0.7" />
+              <line x1="210" y1="175" x2="210" y2="37" stroke="#58dfff" stroke-width="1.4" stroke-opacity="0.75" />
             </g>
             <!-- Cooperative AIS-paired target (top-left) -->
             <g transform="translate(132, 114)">
-              <rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" fill="none" stroke="#10f5a0" stroke-width="1.7" />
-              <line x1="0" y1="0" x2="18" y2="14" stroke="#10f5a0" stroke-width="1.5" />
+              <rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" fill="none" stroke="#3ee08a" stroke-width="1.7" />
+              <line x1="0" y1="0" x2="18" y2="14" stroke="#3ee08a" stroke-width="1.5" />
               <text x="-42" y="-12" class="svg-lbl emerald">PAIRED AIS // 11.2 KT</text>
             </g>
           </g>
@@ -148,23 +147,22 @@
               y1="175"
               x2="294"
               y2="118"
-              stroke="#ff2e97"
+              stroke="#ff5d5d"
               stroke-width="1.5"
               stroke-dasharray="4 3"
             />
             <g transform="translate(294, 118)">
-              <circle cx="0" cy="0" r="12" fill="rgba(255, 46, 151, 0.14)" stroke="#ff2e97" stroke-width="1" />
-              <rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" fill="#ff2e97" fill-opacity="0.35" stroke="#ff2e97" stroke-width="1.8" />
-              <!-- Radial velocity vector from 4D imaging radar -->
-              <line x1="0" y1="0" x2="-20" y2="12" stroke="#00f0ff" stroke-width="1.6" />
+              <circle cx="0" cy="0" r="12" fill="rgba(255, 93, 93, 0.14)" stroke="#ff5d5d" stroke-width="1" />
+              <rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" fill="#ff5d5d" fill-opacity="0.35" stroke="#ff5d5d" stroke-width="1.8" />
+              <line x1="0" y1="0" x2="-20" y2="12" stroke="#58dfff" stroke-width="1.6" />
               <text x="-48" y="-16" class="svg-lbl alert">DARK RETURN // OPTICS CUED</text>
             </g>
           </g>
 
           <!-- Ownship chevron at center -->
           <g transform="translate(210, 175)">
-            <polygon points="0,-10 -7,8 0,4 7,8" fill="#00f0ff" />
-            <circle cx="0" cy="0" r="16" fill="none" stroke="#00f0ff" stroke-opacity="0.45" />
+            <polygon points="0,-10 -7,8 0,4 7,8" fill="#8df3ff" />
+            <circle cx="0" cy="0" r="16" fill="none" stroke="#58dfff" stroke-opacity="0.48" />
           </g>
         </svg>
       </div>
@@ -223,7 +221,7 @@ const modalities = [
     id: 'lidar',
     code: '03 // NEAR-FIELD 3D',
     badge: '3D LIDAR',
-    accent: 'violet',
+    accent: 'steel',
     telemetryTag: 'POINT-CLOUD CLUSTERING',
     title: '3D LiDAR Shoreline & Structure Resolution',
     summary: 'Resolves unlit quays, pilings, narrow channels, and close-in traffic with centimeter precision.',
@@ -315,25 +313,25 @@ const current = computed(() => modalities[selectedIndex.value])
 
 .modality-btn:hover {
   transform: translateY(-2px);
-  border-color: rgba(0, 240, 255, 0.45);
+  border-color: rgba(88, 223, 255, 0.45);
 }
 
 .modality-btn.active {
-  border-color: var(--neon-cyan);
+  border-color: var(--shift-cyan);
   box-shadow:
-    0 0 0 1px rgba(0, 240, 255, 0.3),
-    0 12px 32px rgba(0, 0, 0, 0.65),
-    0 0 26px rgba(0, 240, 255, 0.18),
-    inset 0 0 24px rgba(0, 240, 255, 0.08);
+    0 0 0 1px rgba(88, 223, 255, 0.3),
+    0 14px 36px rgba(0, 0, 0, 0.62),
+    0 0 26px rgba(88, 223, 255, 0.16),
+    inset 0 0 22px rgba(88, 223, 255, 0.07);
 }
 
 .modality-btn.active.is-alert {
   border-color: var(--neon-alert);
   box-shadow:
-    0 0 0 1px rgba(255, 46, 151, 0.34),
-    0 12px 32px rgba(0, 0, 0, 0.65),
-    0 0 26px rgba(255, 46, 151, 0.2),
-    inset 0 0 24px rgba(255, 46, 151, 0.08);
+    0 0 0 1px rgba(255, 93, 93, 0.34),
+    0 14px 36px rgba(0, 0, 0, 0.62),
+    0 0 26px rgba(255, 93, 93, 0.18),
+    inset 0 0 22px rgba(255, 93, 93, 0.07);
 }
 
 .mod-top {
@@ -358,27 +356,27 @@ const current = computed(() => modalities[selectedIndex.value])
   padding: 2px 7px;
   border-radius: 999px;
   letter-spacing: 0.7px;
-  border: 1px solid rgba(0, 240, 255, 0.35);
-  color: var(--neon-cyan);
-  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(88, 223, 255, 0.36);
+  color: var(--shift-cyan);
+  background: rgba(88, 223, 255, 0.09);
 }
 
 .mod-tag.emerald {
-  border-color: rgba(16, 245, 160, 0.38);
+  border-color: rgba(62, 224, 138, 0.38);
   color: var(--neon-emerald);
-  background: rgba(16, 245, 160, 0.08);
+  background: rgba(62, 224, 138, 0.08);
 }
 
-.mod-tag.violet {
-  border-color: rgba(168, 85, 247, 0.42);
-  color: #c4b5fd;
-  background: rgba(168, 85, 247, 0.1);
+.mod-tag.steel {
+  border-color: rgba(86, 175, 222, 0.42);
+  color: var(--shift-sky);
+  background: rgba(86, 175, 222, 0.12);
 }
 
 .mod-tag.alert {
-  border-color: rgba(255, 46, 151, 0.48);
+  border-color: rgba(255, 93, 93, 0.48);
   color: var(--neon-alert);
-  background: rgba(255, 46, 151, 0.1);
+  background: rgba(255, 93, 93, 0.1);
 }
 
 .mod-title {
@@ -417,7 +415,7 @@ const current = computed(() => modalities[selectedIndex.value])
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 1.6px;
-  color: var(--neon-cyan);
+  color: var(--shift-cyan);
   margin-bottom: 4px;
 }
 
@@ -437,27 +435,27 @@ const current = computed(() => modalities[selectedIndex.value])
   letter-spacing: 1px;
   padding: 5px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 240, 255, 0.35);
-  color: var(--neon-cyan);
-  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(88, 223, 255, 0.36);
+  color: var(--shift-cyan);
+  background: rgba(88, 223, 255, 0.08);
 }
 
 .status-pill.emerald {
-  border-color: rgba(16, 245, 160, 0.4);
+  border-color: rgba(62, 224, 138, 0.4);
   color: var(--neon-emerald);
-  background: rgba(16, 245, 160, 0.08);
+  background: rgba(62, 224, 138, 0.08);
 }
 
-.status-pill.violet {
-  border-color: rgba(168, 85, 247, 0.45);
-  color: #d8b4fe;
-  background: rgba(168, 85, 247, 0.1);
+.status-pill.steel {
+  border-color: rgba(86, 175, 222, 0.45);
+  color: var(--shift-sky);
+  background: rgba(86, 175, 222, 0.12);
 }
 
 .status-pill.alert {
-  border-color: rgba(255, 46, 151, 0.5);
+  border-color: rgba(255, 93, 93, 0.5);
   color: var(--neon-alert);
-  background: rgba(255, 46, 151, 0.12);
+  background: rgba(255, 93, 93, 0.12);
 }
 
 .status-pill .dot {
@@ -471,8 +469,8 @@ const current = computed(() => modalities[selectedIndex.value])
 .scope-stage {
   margin: 14px 0;
   border-radius: 10px;
-  background: rgba(3, 5, 14, 0.85);
-  border: 1px solid rgba(0, 240, 255, 0.16);
+  background: rgba(2, 8, 13, 0.86);
+  border: 1px solid rgba(150, 230, 235, 0.16);
   overflow: hidden;
 }
 
@@ -509,10 +507,10 @@ const current = computed(() => modalities[selectedIndex.value])
   font-family: var(--font-mono);
   font-size: 8.5px;
   letter-spacing: 0.8px;
-  fill: var(--neon-cyan);
+  fill: var(--shift-cyan);
 }
-.svg-lbl.violet {
-  fill: #c4b5fd;
+.svg-lbl.steel {
+  fill: var(--shift-sky);
 }
 .svg-lbl.amber {
   fill: var(--neon-amber);
@@ -536,7 +534,7 @@ const current = computed(() => modalities[selectedIndex.value])
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   padding-top: 14px;
-  border-top: 1px solid rgba(0, 240, 255, 0.14);
+  border-top: 1px solid rgba(150, 230, 235, 0.14);
 }
 
 .spec-cell span {

@@ -237,7 +237,7 @@ async function copyFullBriefing() {
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 1.5px;
-  color: var(--neon-cyan);
+  color: var(--shift-cyan);
   margin-bottom: 6px;
 }
 
@@ -261,8 +261,8 @@ async function copyFullBriefing() {
   margin-top: auto;
   padding: 18px;
   border-radius: 11px;
-  background: rgba(4, 8, 20, 0.78);
-  border: 1px solid rgba(139, 92, 246, 0.32);
+  background: rgba(2, 11, 18, 0.82);
+  border: 1px solid rgba(86, 175, 222, 0.3);
 }
 
 .talent-head {
@@ -281,9 +281,9 @@ async function copyFullBriefing() {
   letter-spacing: 1px;
   padding: 3px 8px;
   border-radius: 5px;
-  color: var(--neon-cyan);
-  background: rgba(0, 240, 255, 0.1);
-  border: 1px solid rgba(0, 240, 255, 0.35);
+  color: var(--shift-cyan);
+  background: rgba(88, 223, 255, 0.1);
+  border: 1px solid rgba(88, 223, 255, 0.35);
 }
 
 .stack-hint {
@@ -316,14 +316,14 @@ async function copyFullBriefing() {
 }
 
 .dna-list span {
-  color: var(--neon-cyan);
+  color: var(--shift-cyan);
   font-family: var(--font-mono);
 }
 
 .select-talent-btn {
   background: transparent;
-  border: 1px solid rgba(0, 240, 255, 0.35);
-  color: var(--neon-cyan);
+  border: 1px solid rgba(88, 223, 255, 0.36);
+  color: var(--shift-cyan);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.8px;
@@ -334,8 +334,8 @@ async function copyFullBriefing() {
 }
 
 .select-talent-btn:hover {
-  background: rgba(0, 240, 255, 0.12);
-  box-shadow: 0 0 14px rgba(0, 240, 255, 0.2);
+  background: rgba(88, 223, 255, 0.12);
+  box-shadow: 0 0 14px rgba(88, 223, 255, 0.2);
 }
 
 .term-header {
@@ -353,8 +353,8 @@ async function copyFullBriefing() {
   gap: 8px;
   padding: 6px 11px;
   border-radius: 8px;
-  background: rgba(4, 8, 20, 0.85);
-  border: 1px solid rgba(0, 240, 255, 0.28);
+  background: rgba(2, 11, 18, 0.88);
+  border: 1px solid rgba(150, 230, 235, 0.26);
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 11.5px;
@@ -363,7 +363,7 @@ async function copyFullBriefing() {
 }
 
 .email-chip:hover {
-  border-color: var(--neon-cyan);
+  border-color: var(--shift-cyan);
 }
 
 .email-chip b {
@@ -371,8 +371,8 @@ async function copyFullBriefing() {
   letter-spacing: 0.8px;
   padding: 2px 6px;
   border-radius: 4px;
-  background: rgba(0, 240, 255, 0.14);
-  color: var(--neon-cyan);
+  background: rgba(88, 223, 255, 0.14);
+  color: var(--shift-cyan);
 }
 
 .track-tabs {
@@ -385,8 +385,8 @@ async function copyFullBriefing() {
 .track-btn {
   padding: 9px 10px;
   border-radius: 8px;
-  background: rgba(5, 9, 22, 0.85);
-  border: 1px solid rgba(139, 92, 246, 0.26);
+  background: rgba(3, 13, 22, 0.88);
+  border: 1px solid rgba(86, 175, 222, 0.28);
   color: var(--text-soft);
   font-family: var(--font-display);
   font-size: 11px;
@@ -398,15 +398,15 @@ async function copyFullBriefing() {
 }
 
 .track-btn:hover {
-  border-color: rgba(0, 240, 255, 0.45);
+  border-color: rgba(88, 223, 255, 0.45);
   color: var(--text);
 }
 
 .track-btn.active {
-  border-color: var(--neon-cyan);
-  color: #041019;
-  background: linear-gradient(90deg, var(--neon-cyan), #6ee7ff);
-  box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+  border-color: var(--shift-cyan);
+  color: var(--shift-ink);
+  background: linear-gradient(90deg, var(--shift-cyan-bright), var(--shift-cyan));
+  box-shadow: 0 0 18px rgba(88, 223, 255, 0.32);
 }
 
 .track-prompt {
@@ -447,8 +447,8 @@ async function copyFullBriefing() {
   width: 100%;
   padding: 10px 12px;
   border-radius: 8px;
-  background: rgba(4, 7, 18, 0.9);
-  border: 1px solid rgba(139, 92, 246, 0.3);
+  background: rgba(2, 10, 17, 0.92);
+  border: 1px solid rgba(86, 175, 222, 0.3);
   color: var(--text);
   font-size: 13.5px;
   outline: none;
@@ -464,10 +464,10 @@ async function copyFullBriefing() {
 
 .field input:focus,
 .field textarea:focus {
-  border-color: var(--neon-cyan);
+  border-color: var(--shift-cyan);
   box-shadow:
-    0 0 0 1px var(--neon-cyan),
-    0 0 14px rgba(0, 240, 255, 0.22);
+    0 0 0 1px var(--shift-cyan),
+    0 0 14px rgba(88, 223, 255, 0.22);
 }
 
 .term-actions {
@@ -482,8 +482,8 @@ async function copyFullBriefing() {
   padding: 12px 18px;
   border: none;
   border-radius: 9px;
-  background: linear-gradient(90deg, var(--neon-cyan), #38bdf8, var(--neon-violet));
-  color: #030712;
+  background: linear-gradient(90deg, var(--shift-cyan-bright), var(--shift-cyan), var(--shift-steel));
+  color: var(--shift-ink);
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 800;
@@ -491,15 +491,15 @@ async function copyFullBriefing() {
   text-transform: uppercase;
   cursor: pointer;
   box-shadow:
-    0 0 20px rgba(0, 240, 255, 0.32),
-    0 0 20px rgba(139, 92, 246, 0.22);
+    0 0 20px rgba(88, 223, 255, 0.28),
+    0 0 20px rgba(23, 126, 184, 0.22);
   transition:
     filter 0.15s ease,
     transform 0.15s ease;
 }
 
 .btn-primary:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.08);
   transform: translateY(-1px);
 }
 
@@ -507,9 +507,9 @@ async function copyFullBriefing() {
   flex: 0 1 auto;
   padding: 12px 15px;
   border-radius: 9px;
-  background: rgba(6, 10, 24, 0.85);
-  border: 1px solid rgba(0, 240, 255, 0.35);
-  color: var(--neon-cyan);
+  background: rgba(3, 14, 24, 0.88);
+  border: 1px solid rgba(88, 223, 255, 0.36);
+  color: var(--shift-cyan);
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 600;
@@ -519,7 +519,7 @@ async function copyFullBriefing() {
 }
 
 .btn-secondary:hover {
-  background: rgba(0, 240, 255, 0.1);
+  background: rgba(88, 223, 255, 0.1);
 }
 
 .term-foot {

@@ -1,16 +1,10 @@
 <template>
-  <div
-    ref="container"
-    class="coastal-scene"
-    :class="{ 'is-interactive': interactive }"
-    aria-hidden="true"
-  ></div>
+  <div ref="container" class="coastal-scene" aria-hidden="true"></div>
 </template>
 
 <script setup>
-import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { onMounted, onBeforeUnmount, ref } from 'vue'
 import * as THREE from 'three'
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { Water } from 'three/examples/jsm/objects/Water.js'
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
@@ -21,12 +15,7 @@ import { generateArchipelagoGrid } from '../lib/archipelago.js'
 const props = defineProps({
   scrollProgress: { type: Number, default: 0 },
   activeSection: { type: Number, default: 0 },
-  interactive: { type: Boolean, default: false },
-  showGrid: { type: Boolean, default: true },
-  showWater: { type: Boolean, default: true },
-  showSensors: { type: Boolean, default: true },
-  linkMode: { type: String, default: 'nominal' }, // 'nominal' | 'contested' | 'resync'
-  seed: { type: Number, default: 4917 }
+  linkMode: { type: String, default: 'nominal' } // 'nominal' | 'contested' | 'resync'
 })
 
 const emit = defineEmits(['telemetry'])
@@ -36,20 +25,20 @@ const container = ref(null)
 const TARGET_SIZE = 440
 const WATER_EXTENT = 48000
 const EXAGGERATION = 1.95
+const DEFAULT_SEED = 4917
 
-// Tactical Maritime Synth hypsometric ramp (submerged cobalt -> cyan shoreline -> violet ridges)
+// Shift Coastal Brand hypsometric ramp (abyssal slate -> #177eb8 -> #58dfff shoreline -> #76b8e8 ridges -> ice crests)
 const STOPS = [
-  { t: 0.0, c: 0x072664 }, // deep seabed trench
-  { t: 0.15, c: 0x0066e6 }, // submerged shelf
-  { t: 0.215, c: 0x00f0ff }, // zero-meter littoral shoreline contour (high-signal cyan)
-  { t: 0.36, c: 0x1d7dfa }, // lower coastal bluffs
-  { t: 0.58, c: 0x6f42ff }, // indigo slopes
-  { t: 0.82, c: 0xa855f7 }, // ultraviolet fjord ridges
-  { t: 1.0, c: 0x99f6ff } // crisp ice-cyan crests
+  { t: 0.0, c: 0x041d2e }, // deep seabed trench
+  { t: 0.15, c: 0x115e8c }, // submerged coastal shelf
+  { t: 0.215, c: 0x58dfff }, // zero-meter littoral shoreline contour (--shift-cyan)
+  { t: 0.38, c: 0x177eb8 }, // lower coastal bluffs (--shift-blue)
+  { t: 0.62, c: 0x3b99cf }, // mid fjord slopes
+  { t: 0.84, c: 0x76b8e8 }, // upper ridges (--shift-sky)
+  { t: 1.0, c: 0xc8f6ff } // crisp glacier/ice cyan crests
 ]
 
 // Cohesive, short-travel tactical camera arc across the 6 sections
-// Stays in one consistent viewing hemisphere looking toward the horizon glow (no whip-pans)
 const CAMERA_WAYPOINTS = [
   // 0: Hero — sweeping littoral approach
   { pos: [205, 116, 285], target: [-8, 12, -18] },
@@ -94,20 +83,19 @@ function colorAt(t, out) {
   return out.setHex(STOPS[STOPS.length - 1].c)
 }
 
-// Deep defense-tech twilight sky backdrop (no loud hot-pink sunset)
-function makeTwilightBackdrop() {
+// North Pacific abyssal maritime night-to-horizon backdrop in Shift Coastal blues
+function makeMaritimeBackdrop() {
   const c = document.createElement('canvas')
   c.width = 16
   c.height = 512
   const ctx = c.getContext('2d')
   const grad = ctx.createLinearGradient(0, 0, 0, 512)
-  grad.addColorStop(0.0, '#020309')
-  grad.addColorStop(0.38, '#050819')
-  grad.addColorStop(0.62, '#0b1230')
-  grad.addColorStop(0.79, '#161b48')
-  grad.addColorStop(0.91, '#18325e')
-  grad.addColorStop(0.97, '#0f4c75')
-  grad.addColorStop(1.0, '#1e3a6d')
+  grad.addColorStop(0.0, '#010407')
+  grad.addColorStop(0.38, '#02080d')
+  grad.addColorStop(0.64, '#03141f')
+  grad.addColorStop(0.82, '#072438')
+  grad.addColorStop(0.93, '#0e3c5c')
+  grad.addColorStop(1.0, '#175a82')
   ctx.fillStyle = grad
   ctx.fillRect(0, 0, 16, 512)
   const tex = new THREE.CanvasTexture(c)
@@ -115,23 +103,22 @@ function makeTwilightBackdrop() {
   return tex
 }
 
-// Restrained tactical horizon beacon / eclipse disc (subtle nod to synth horizon without hot pink)
+// Understated coastal cyan-blue atmospheric horizon glow disc
 function makeHorizonDiscTexture() {
   const s = 256
   const c = document.createElement('canvas')
   c.width = c.height = s
   const ctx = c.getContext('2d')
   const grad = ctx.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2)
-  grad.addColorStop(0.0, 'rgba(160, 244, 255, 0.36)')
-  grad.addColorStop(0.35, 'rgba(0, 224, 255, 0.22)')
-  grad.addColorStop(0.68, 'rgba(124, 58, 237, 0.14)')
-  grad.addColorStop(1.0, 'rgba(124, 58, 237, 0)')
+  grad.addColorStop(0.0, 'rgba(156, 244, 255, 0.30)')
+  grad.addColorStop(0.38, 'rgba(88, 223, 255, 0.18)')
+  grad.addColorStop(0.72, 'rgba(23, 126, 184, 0.10)')
+  grad.addColorStop(1.0, 'rgba(23, 126, 184, 0)')
   ctx.fillStyle = grad
   ctx.beginPath()
   ctx.arc(s / 2, s / 2, s / 2, 0, Math.PI * 2)
   ctx.fill()
 
-  // Ultra-fine tactical elevation scan bands across lower half
   ctx.globalCompositeOperation = 'destination-out'
   const bands = [
     [152, 3],
@@ -147,7 +134,6 @@ function makeHorizonDiscTexture() {
   return tex
 }
 
-// Procedural tiling water normal map (zero external PNG assets)
 function generateWaterNormals(size = 256) {
   const N = size
   const h = new Float32Array(N * N)
@@ -200,7 +186,6 @@ const g = {
   bloom: null,
   scene: null,
   camera: null,
-  controls: null,
   water: null,
   bgTex: null,
   horizonSprite: null,
@@ -271,42 +256,40 @@ function disposeOverlays() {
 function buildTacticalOverlays() {
   disposeOverlays()
   const group = new THREE.Group()
-  group.visible = props.showSensors
 
   // 1. Patrol spline for the autonomous surface vessel
   const pts = g.gridData.patrolWaypoints.map((p) => normToWorld(p.xn, p.zn, 0.7))
   g.patrolCurve = new THREE.CatmullRomCurve3(pts, true, 'catmullrom', 0.5)
 
-  // 2. Autonomous Surface Vessel marker (sleek stealth chevron + sensor rings)
+  // 2. Autonomous Surface Vessel marker in Shift Cyan (#58dfff)
   const vesselGroup = new THREE.Group()
   const hullShape = new THREE.BufferGeometry()
   const hullVerts = new Float32Array([
-    0, 0.6, 5.2, // bow
-    -2.2, 0.3, -3.4, // port stern
-    0, 0.4, -1.8, // transom notch
+    0, 0.6, 5.2,
+    -2.2, 0.3, -3.4,
+    0, 0.4, -1.8,
     0, 0.6, 5.2,
     0, 0.4, -1.8,
-    2.2, 0.3, -3.4 // starboard stern
+    2.2, 0.3, -3.4
   ])
   hullShape.setAttribute('position', new THREE.BufferAttribute(hullVerts, 3))
   hullShape.computeVertexNormals()
   const hullMesh = new THREE.Mesh(
     hullShape,
     new THREE.MeshBasicMaterial({
-      color: 0x00f0ff,
+      color: 0x8df3ff,
       side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.92
+      opacity: 0.94
     })
   )
   vesselGroup.add(hullMesh)
 
-  // Radar range rings around ownship
   for (const radius of [18, 36]) {
     const ringGeo = new THREE.RingGeometry(radius - 0.32, radius, 64)
     ringGeo.rotateX(-Math.PI / 2)
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x00f0ff,
+      color: 0x58dfff,
       transparent: true,
       opacity: radius === 18 ? 0.32 : 0.16,
       side: THREE.DoubleSide,
@@ -316,11 +299,10 @@ function buildTacticalOverlays() {
     vesselGroup.add(new THREE.Mesh(ringGeo, ringMat))
   }
 
-  // Rotating radar sweep sector
   const sweepGeo = new THREE.CircleGeometry(36, 28, 0, Math.PI * 0.28)
   sweepGeo.rotateX(-Math.PI / 2)
   const sweepMat = new THREE.MeshBasicMaterial({
-    color: 0x00f0ff,
+    color: 0x58dfff,
     transparent: true,
     opacity: 0.15,
     side: THREE.DoubleSide,
@@ -332,11 +314,10 @@ function buildTacticalOverlays() {
   vesselGroup.add(radarSweep)
   g.radarSweep = radarSweep
 
-  // Forward-looking sonar cone ahead of bow (+Z in local vessel space)
   const sonarGeo = new THREE.CircleGeometry(24, 24, Math.PI * 0.34, Math.PI * 0.32)
   sonarGeo.rotateX(-Math.PI / 2)
   const sonarMat = new THREE.MeshBasicMaterial({
-    color: 0x10f5a0,
+    color: 0x3ee08a,
     transparent: true,
     opacity: 0.18,
     side: THREE.DoubleSide,
@@ -351,12 +332,11 @@ function buildTacticalOverlays() {
   group.add(vesselGroup)
   g.vesselGroup = vesselGroup
 
-  // Fading neon wake trail
   const wakeMax = 38
   g.wakePoints = Array.from({ length: wakeMax }, () => pts[0].clone())
   const wakeGeo = new THREE.BufferGeometry().setFromPoints(g.wakePoints)
   const wakeMat = new THREE.LineBasicMaterial({
-    color: 0x00f0ff,
+    color: 0x58dfff,
     transparent: true,
     opacity: 0.42,
     blending: THREE.AdditiveBlending
@@ -371,9 +351,9 @@ function buildTacticalOverlays() {
   const hzGeo = new THREE.RingGeometry(3.2, 4.2, 32)
   hzGeo.rotateX(-Math.PI / 2)
   const hzMat = new THREE.MeshBasicMaterial({
-    color: 0xffe066,
+    color: 0xffc14d,
     transparent: true,
-    opacity: 0.55,
+    opacity: 0.58,
     side: THREE.DoubleSide,
     blending: THREE.AdditiveBlending,
     depthWrite: false
@@ -383,15 +363,15 @@ function buildTacticalOverlays() {
   group.add(hazardPing)
   g.hazardPing = hazardPing
 
-  // 4. Cooperative AIS-paired vessel contact (emerald/cyan diamond)
+  // 4. Cooperative AIS-paired vessel contact
   const aisGeo = new THREE.RingGeometry(2.0, 2.8, 4)
   aisGeo.rotateX(-Math.PI / 2)
   const aisMesh = new THREE.Mesh(
     aisGeo,
     new THREE.MeshBasicMaterial({
-      color: 0x10f5a0,
+      color: 0x3ee08a,
       transparent: true,
-      opacity: 0.8,
+      opacity: 0.82,
       side: THREE.DoubleSide,
       blending: THREE.AdditiveBlending
     })
@@ -399,13 +379,13 @@ function buildTacticalOverlays() {
   group.add(aisMesh)
   g.aisContact = aisMesh
 
-  // 5. Unidentified "Dark Contact" (radar-only, non-AIS) in signature alert magenta + auto-cued optical lock line
+  // 5. Unidentified "Dark Contact" in tactical maritime alert coral (#ff5d5d) + optical cue line
   const darkGeo = new THREE.RingGeometry(2.4, 3.3, 4)
   darkGeo.rotateX(-Math.PI / 2)
   const darkMesh = new THREE.Mesh(
     darkGeo,
     new THREE.MeshBasicMaterial({
-      color: 0xff2e97,
+      color: 0xff5d5d,
       transparent: true,
       opacity: 0.92,
       side: THREE.DoubleSide,
@@ -420,21 +400,20 @@ function buildTacticalOverlays() {
     new THREE.Vector3()
   ])
   const cueMat = new THREE.LineBasicMaterial({
-    color: 0xff2e97,
+    color: 0xff5d5d,
     transparent: true,
-    opacity: 0.5,
+    opacity: 0.52,
     blending: THREE.AdditiveBlending
   })
   const cueLine = new THREE.Line(cueGeo, cueMat)
   group.add(cueLine)
   g.opticalCueLine = cueLine
 
-  // 6. Coastal edge-to-cloud relay beacons & elevated data-sync arcs
+  // 6. Coastal edge-to-cloud relay beacons & data-sync arcs in Shift Coastal steel blue (#56afde)
   for (const relay of g.gridData.markers.edgeRelays) {
     const hMeters = Math.max(12, sampleHeightAtNorm(relay.xn, relay.zn))
     const rPos = normToWorld(relay.xn, relay.zn, hMeters + 4)
 
-    // Vertical beacon spire
     const spireGeo = new THREE.BufferGeometry().setFromPoints([
       normToWorld(relay.xn, relay.zn, hMeters),
       rPos
@@ -442,19 +421,18 @@ function buildTacticalOverlays() {
     group.add(
       new THREE.Line(
         spireGeo,
-        new THREE.LineBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.85 })
+        new THREE.LineBasicMaterial({ color: 0x56afde, transparent: true, opacity: 0.85 })
       )
     )
 
-    // Beacon halo
     const nodeGeo = new THREE.RingGeometry(2.0, 2.9, 6)
     nodeGeo.rotateX(-Math.PI / 2)
     const nodeMesh = new THREE.Mesh(
       nodeGeo,
       new THREE.MeshBasicMaterial({
-        color: 0x00f0ff,
+        color: 0x58dfff,
         transparent: true,
-        opacity: 0.8,
+        opacity: 0.82,
         side: THREE.DoubleSide,
         blending: THREE.AdditiveBlending
       })
@@ -462,11 +440,10 @@ function buildTacticalOverlays() {
     nodeMesh.position.copy(rPos)
     group.add(nodeMesh)
 
-    // Dynamic sync arc between moving vessel and coastal edge/cloud relay
     const arcPts = Array.from({ length: 24 }, () => rPos.clone())
     const arcGeo = new THREE.BufferGeometry().setFromPoints(arcPts)
     const arcMat = new THREE.LineBasicMaterial({
-      color: 0xa855f7,
+      color: 0x56afde,
       transparent: true,
       opacity: 0.36,
       blending: THREE.AdditiveBlending
@@ -510,7 +487,6 @@ function buildArchipelago(seedValue) {
   const colors = new Float32Array(pos.count * 3)
   const col = new THREE.Color()
 
-  // Map 0 m shoreline consistently near t = 0.215 so the cyan littoral contour always aligns with water
   for (let v = 0; v < pos.count; v++) {
     const hMeters = heights[v]
     pos.setZ(v, hMeters * scale)
@@ -530,10 +506,10 @@ function buildArchipelago(seedValue) {
   geo.rotateX(-Math.PI / 2)
   geo.computeVertexNormals()
 
-  // Dark metallic-slate terrain silhouette catching cyan & violet rim light
+  // Shift Coastal abyssal marine ink silhouette (#03141f) catching #58dfff & #177eb8 rim light
   const fillMat = new THREE.MeshStandardMaterial({
-    color: 0x060919,
-    roughness: 0.58,
+    color: 0x03121c,
+    roughness: 0.56,
     metalness: 0.28,
     polygonOffset: true,
     polygonOffsetFactor: 1,
@@ -544,7 +520,7 @@ function buildArchipelago(seedValue) {
   g.scene.add(fill)
   g.terrain = fill
 
-  // Glowing additive hypsometric wireframe grid
+  // Glowing additive hypsometric wireframe grid in Shift Coastal blues & cyan
   const gridMat = new THREE.MeshBasicMaterial({
     vertexColors: true,
     wireframe: true,
@@ -555,7 +531,6 @@ function buildArchipelago(seedValue) {
   })
   const gridMesh = new THREE.Mesh(geo, gridMat)
   gridMesh.scale.y = EXAGGERATION
-  gridMesh.visible = props.showGrid
   g.scene.add(gridMesh)
   g.grid = gridMesh
 
@@ -579,39 +554,27 @@ function init() {
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
   } catch {
-    // Graceful fallback to CSS tactical synth backdrop if WebGL is disabled
     return
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
   renderer.setSize(w, h)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 0.94
+  renderer.toneMappingExposure = 0.95
   el.appendChild(renderer.domElement)
   g.renderer = renderer
 
   const scene = new THREE.Scene()
-  g.bgTex = makeTwilightBackdrop()
+  g.bgTex = makeMaritimeBackdrop()
   scene.background = g.bgTex
-  scene.fog = new THREE.FogExp2(0x060a1c, 0.00042)
+  scene.fog = new THREE.FogExp2(0x02080d, 0.00042)
   g.scene = scene
 
   const camera = new THREE.PerspectiveCamera(52, w / h, 0.5, 60000)
   camera.position.copy(g.camCurrentPos)
   g.camera = camera
 
-  const controls = new OrbitControls(camera, renderer.domElement)
-  controls.enableDamping = true
-  controls.dampingFactor = 0.07
-  controls.minDistance = 45
-  controls.maxDistance = 1200
-  controls.maxPolarAngle = Math.PI * 0.485
-  controls.target.copy(g.camCurrentTarget)
-  controls.enabled = props.interactive
-  g.controls = controls
-
   const sunDir = new THREE.Vector3(0.22, 0.09, -1).normalize()
 
-  // Understated tactical horizon glow disc
   const horizonMat = new THREE.SpriteMaterial({
     map: makeHorizonDiscTexture(),
     transparent: true,
@@ -624,49 +587,47 @@ function init() {
   scene.add(horizonSprite)
   g.horizonSprite = horizonSprite
 
-  // Reflective dark ocean water with electric cyan-indigo highlights
+  // Reflective dark ocean water with Shift Cyan (#58dfff) highlights on abyssal ink (#020a12)
   const water = new Water(new THREE.PlaneGeometry(WATER_EXTENT, WATER_EXTENT), {
     textureWidth: 512,
     textureHeight: 512,
     waterNormals: generateWaterNormals(256),
     sunDirection: sunDir.clone(),
-    sunColor: 0x00d8ff,
-    waterColor: 0x030b1c,
-    distortionScale: 3.1,
+    sunColor: 0x58dfff,
+    waterColor: 0x020a12,
+    distortionScale: 3.0,
     fog: true
   })
   water.rotation.x = -Math.PI / 2
   water.position.y = 0
-  water.visible = props.showWater
   scene.add(water)
   g.water = water
 
-  // Tactical rim lighting: electric cyan primary + deep ultraviolet counter-rim
-  const cyanKey = new THREE.DirectionalLight(0x00f0ff, 2.0)
+  // Brand rim lighting: Shift Cyan primary + Maritime Blue counter-rim
+  const cyanKey = new THREE.DirectionalLight(0x58dfff, 2.05)
   cyanKey.position.set(-680, 440, -480)
   scene.add(cyanKey)
 
-  const violetRim = new THREE.DirectionalLight(0x8b5cf6, 1.85)
-  violetRim.position.set(760, 480, 400)
-  scene.add(violetRim)
+  const blueRim = new THREE.DirectionalLight(0x177eb8, 2.1)
+  blueRim.position.set(760, 480, 400)
+  scene.add(blueRim)
 
-  scene.add(new THREE.AmbientLight(0x141e46, 0.85))
+  scene.add(new THREE.AmbientLight(0x0c283d, 0.9))
 
-  // Subtle bloom for crisp neon grid & sensor vectors
   const composer = new EffectComposer(renderer)
   composer.addPass(new RenderPass(scene, camera))
   const bloom = new UnrealBloomPass(
     new THREE.Vector2(Math.floor(w * 0.65), Math.floor(h * 0.65)),
-    0.46,
+    0.44,
     0.45,
-    0.22
+    0.24
   )
   composer.addPass(bloom)
   composer.addPass(new OutputPass())
   g.composer = composer
   g.bloom = bloom
 
-  buildArchipelago(props.seed)
+  buildArchipelago(DEFAULT_SEED)
   g.smoothScroll = Math.min(1, Math.max(0, props.scrollProgress))
   sampleCameraSpline(g.smoothScroll)
   g.camCurrentPos.copy(g.camGoalPos)
@@ -714,23 +675,19 @@ function updateTacticalOverlays(delta) {
   g.patrolCurve.getPointAt(t, tmpPos)
   g.patrolCurve.getPointAt(tAhead, tmpAhead)
 
-  // Move & orient autonomous ownship along channel spline
   g.vesselGroup.position.copy(tmpPos)
   g.vesselGroup.lookAt(tmpAhead.x, tmpPos.y, tmpAhead.z)
   g.radarSweep.rotation.y -= delta * 2.2
 
-  // Shift wake ribbon points smoothly
   g.wakePoints.pop()
   g.wakePoints.unshift(tmpPos.clone().setY(0.22))
   g.wakeLine.geometry.setFromPoints(g.wakePoints)
 
-  // Pulse submerged hazard sonar detection ring
   if (g.hazardPing) {
     const pulse = 0.85 + 0.32 * Math.sin(g.clockTime * 3.4)
     g.hazardPing.scale.set(pulse, pulse, 1)
   }
 
-  // Move cooperative AIS vessel along outer transit lane
   if (g.aisContact) {
     const m = g.gridData.markers
     const laneT = (g.clockTime * 0.025) % 1
@@ -740,7 +697,6 @@ function updateTacticalOverlays(delta) {
     g.aisContact.rotation.y = g.clockTime * 0.6
   }
 
-  // Move non-AIS "Dark Contact" & update auto-cued optical lock line
   if (g.darkContact && g.opticalCueLine) {
     const dc = g.gridData.markers.darkContactLoop
     const ang = g.clockTime * 0.35
@@ -761,7 +717,6 @@ function updateTacticalOverlays(delta) {
     }
   }
 
-  // Update parabolic edge-to-cloud sync arcs based on linkMode
   const isContested = props.linkMode === 'contested'
   const isResync = props.linkMode === 'resync'
   for (let idx = 0; idx < g.syncArcs.length; idx++) {
@@ -769,14 +724,14 @@ function updateTacticalOverlays(delta) {
     line.visible = !isContested || idx === 0
     const mat = line.material
     if (isContested) {
-      mat.color.setHex(0xffe066)
-      mat.opacity = 0.12 + 0.08 * Math.sin(g.clockTime * 7.0)
+      mat.color.setHex(0xffc14d)
+      mat.opacity = 0.14 + 0.08 * Math.sin(g.clockTime * 7.0)
     } else if (isResync) {
-      mat.color.setHex(0x00f0ff)
-      mat.opacity = 0.58 + 0.2 * Math.sin(g.clockTime * 6.0)
+      mat.color.setHex(0x8df3ff)
+      mat.opacity = 0.6 + 0.2 * Math.sin(g.clockTime * 6.0)
     } else {
-      mat.color.setHex(0xa855f7)
-      mat.opacity = 0.3
+      mat.color.setHex(0x56afde)
+      mat.opacity = 0.34
     }
 
     const arcPositions = line.geometry.attributes.position
@@ -790,14 +745,18 @@ function updateTacticalOverlays(delta) {
     arcPositions.needsUpdate = true
   }
 
-  // Emit lightweight HUD telemetry snapshot ~4x/sec
   g.telemetryTimer += delta
   if (g.telemetryTimer > 0.25) {
     g.telemetryTimer = 0
     const headingRad = Math.atan2(tmpAhead.x - tmpPos.x, -(tmpAhead.z - tmpPos.z))
     const headingDeg = Math.round(((headingRad * 180) / Math.PI + 360) % 360)
     const keelDepth = Math.abs(
-      Math.min(-3, Math.round(sampleHeightAtNorm(tmpPos.x / (g.planeWidth * 0.5), tmpPos.z / (g.planeDepth * 0.5))))
+      Math.min(
+        -3,
+        Math.round(
+          sampleHeightAtNorm(tmpPos.x / (g.planeWidth * 0.5), tmpPos.z / (g.planeDepth * 0.5))
+        )
+      )
     )
     emit('telemetry', {
       heading: String(headingDeg).padStart(3, '0'),
@@ -815,88 +774,37 @@ function animate() {
   const delta = Math.min(0.05, (now - g.last) / 1000)
   g.last = now
 
-  if (g.water && props.showWater) {
+  if (g.water) {
     g.water.material.uniforms['time'].value += delta * 0.75
   }
 
   updateTacticalOverlays(delta)
 
-  if (props.interactive) {
-    g.controls.update()
-  } else {
-    // Stage 1: Critically-damped spring on scroll progress (absorbs wheel ticks & anchor jumps)
-    const omega = 3.2
-    const targetScroll = Math.min(1, Math.max(0, props.scrollProgress))
-    const accel = (targetScroll - g.smoothScroll) * (omega * omega) - 2 * omega * g.scrollVelocity
-    g.scrollVelocity += accel * delta
-    // Cap peak scroll-chase velocity so even full-page nav jumps glide calmly
-    g.scrollVelocity = Math.max(-0.55, Math.min(0.55, g.scrollVelocity))
-    g.smoothScroll = Math.min(1, Math.max(0, g.smoothScroll + g.scrollVelocity * delta))
+  // Stage 1: Critically-damped spring on scroll progress
+  const omega = 3.2
+  const targetScroll = Math.min(1, Math.max(0, props.scrollProgress))
+  const accel = (targetScroll - g.smoothScroll) * (omega * omega) - 2 * omega * g.scrollVelocity
+  g.scrollVelocity += accel * delta
+  g.scrollVelocity = Math.max(-0.55, Math.min(0.55, g.scrollVelocity))
+  g.smoothScroll = Math.min(1, Math.max(0, g.smoothScroll + g.scrollVelocity * delta))
 
-    sampleCameraSpline(g.smoothScroll)
+  sampleCameraSpline(g.smoothScroll)
 
-    // Stage 2: Gentle exponential camera settle + zero-offset subtle ambient breathe
-    const damp = 1 - Math.exp(-delta * 2.1)
-    const swayX = Math.sin(g.clockTime * 0.13) * 3.0
-    const swayZ = Math.sin(g.clockTime * 0.09) * 2.6
+  // Stage 2: Gentle exponential camera settle + subtle ambient breathe
+  const damp = 1 - Math.exp(-delta * 2.1)
+  const swayX = Math.sin(g.clockTime * 0.13) * 3.0
+  const swayZ = Math.sin(g.clockTime * 0.09) * 2.6
 
-    g.camCurrentPos.x += (g.camGoalPos.x + swayX - g.camCurrentPos.x) * damp
-    g.camCurrentPos.y += (g.camGoalPos.y - g.camCurrentPos.y) * damp
-    g.camCurrentPos.z += (g.camGoalPos.z + swayZ - g.camCurrentPos.z) * damp
-    g.camCurrentTarget.lerp(g.camGoalTarget, damp)
+  g.camCurrentPos.x += (g.camGoalPos.x + swayX - g.camCurrentPos.x) * damp
+  g.camCurrentPos.y += (g.camGoalPos.y - g.camCurrentPos.y) * damp
+  g.camCurrentPos.z += (g.camGoalPos.z + swayZ - g.camCurrentPos.z) * damp
+  g.camCurrentTarget.lerp(g.camGoalTarget, damp)
 
-    g.camera.position.copy(g.camCurrentPos)
-    g.camera.lookAt(g.camCurrentTarget)
-  }
+  g.camera.position.copy(g.camCurrentPos)
+  g.camera.lookAt(g.camCurrentTarget)
 
   g.composer.render()
 }
-
-watch(
-  () => props.interactive,
-  (on) => {
-    if (!g.controls) return
-    g.controls.enabled = on
-    if (on) {
-      g.controls.target.copy(g.camCurrentTarget)
-      g.controls.update()
-    } else {
-      g.camCurrentPos.copy(g.camera.position)
-      g.camCurrentTarget.copy(g.controls.target)
-      g.scrollVelocity = 0
-      g.smoothScroll = Math.min(1, Math.max(0, props.scrollProgress))
-      sampleCameraSpline(g.smoothScroll)
-    }
-  }
-)
-
-watch(
-  () => props.showGrid,
-  (v) => {
-    if (g.grid) g.grid.visible = v
-  }
-)
-
-watch(
-  () => props.showWater,
-  (v) => {
-    if (g.water) g.water.visible = v
-  }
-)
-
-watch(
-  () => props.showSensors,
-  (v) => {
-    if (g.overlayGroup) g.overlayGroup.visible = v
-  }
-)
-
-watch(
-  () => props.seed,
-  (s) => {
-    if (g.scene) buildArchipelago(s)
-  }
-)
 
 onMounted(init)
 
@@ -927,15 +835,6 @@ onBeforeUnmount(() => {
   height: 100%;
   z-index: 0;
   pointer-events: none;
-}
-
-.coastal-scene.is-interactive {
-  pointer-events: auto;
-  cursor: grab;
-}
-
-.coastal-scene.is-interactive:active {
-  cursor: grabbing;
 }
 
 .coastal-scene :deep(canvas) {

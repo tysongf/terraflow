@@ -84,7 +84,7 @@
       <!-- Cloud Fleet Command Node -->
       <div class="node-card synth-card hud-corners">
         <div class="node-head">
-          <span class="node-badge violet">CLOUD FLEET COMMAND</span>
+          <span class="node-badge steel">CLOUD FLEET COMMAND</span>
           <span class="node-state" :class="modelValue === 'contested' ? 'amber' : 'cyan'">
             {{
               modelValue === 'contested'
@@ -185,7 +185,7 @@ const activeMode = computed(() => modes.find((m) => m.id === props.modelValue) |
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 1.4px;
-  color: var(--neon-cyan);
+  color: var(--shift-cyan);
 }
 
 .sim-label strong {
@@ -206,8 +206,8 @@ const activeMode = computed(() => modes.find((m) => m.id === props.modelValue) |
   gap: 8px;
   padding: 8px 14px;
   border-radius: 9px;
-  border: 1px solid rgba(124, 144, 184, 0.28);
-  background: rgba(6, 10, 24, 0.8);
+  border: 1px solid rgba(150, 230, 235, 0.22);
+  background: rgba(3, 14, 24, 0.84);
   color: var(--text-soft);
   font-family: var(--font-mono);
   font-size: 11px;
@@ -218,7 +218,7 @@ const activeMode = computed(() => modes.find((m) => m.id === props.modelValue) |
 }
 
 .mode-btn:hover {
-  border-color: rgba(0, 240, 255, 0.45);
+  border-color: rgba(88, 223, 255, 0.45);
   color: var(--text);
 }
 
@@ -232,22 +232,22 @@ const activeMode = computed(() => modes.find((m) => m.id === props.modelValue) |
 .mode-btn.nominal.active {
   border-color: var(--neon-emerald);
   color: var(--neon-emerald);
-  background: rgba(16, 245, 160, 0.1);
-  box-shadow: 0 0 18px rgba(16, 245, 160, 0.18);
+  background: rgba(62, 224, 138, 0.1);
+  box-shadow: 0 0 18px rgba(62, 224, 138, 0.16);
 }
 
 .mode-btn.contested.active {
   border-color: var(--neon-amber);
   color: var(--neon-amber);
-  background: rgba(255, 224, 102, 0.1);
-  box-shadow: 0 0 18px rgba(255, 224, 102, 0.18);
+  background: rgba(255, 193, 77, 0.1);
+  box-shadow: 0 0 18px rgba(255, 193, 77, 0.16);
 }
 
 .mode-btn.resync.active {
-  border-color: var(--neon-cyan);
-  color: var(--neon-cyan);
-  background: rgba(0, 240, 255, 0.12);
-  box-shadow: 0 0 20px rgba(0, 240, 255, 0.24);
+  border-color: var(--shift-cyan);
+  color: var(--shift-cyan);
+  background: rgba(88, 223, 255, 0.12);
+  box-shadow: 0 0 20px rgba(88, 223, 255, 0.22);
 }
 
 .topology-grid {
@@ -282,15 +282,15 @@ const activeMode = computed(() => modes.find((m) => m.id === props.modelValue) |
 }
 
 .node-badge.cyan {
-  color: var(--neon-cyan);
-  border: 1px solid rgba(0, 240, 255, 0.35);
-  background: rgba(0, 240, 255, 0.08);
+  color: var(--shift-cyan);
+  border: 1px solid rgba(88, 223, 255, 0.36);
+  background: rgba(88, 223, 255, 0.08);
 }
 
-.node-badge.violet {
-  color: #d8b4fe;
-  border: 1px solid rgba(168, 85, 247, 0.42);
-  background: rgba(168, 85, 247, 0.12);
+.node-badge.steel {
+  color: var(--shift-sky);
+  border: 1px solid rgba(86, 175, 222, 0.42);
+  background: rgba(86, 175, 222, 0.14);
 }
 
 .node-state {
@@ -302,7 +302,7 @@ const activeMode = computed(() => modes.find((m) => m.id === props.modelValue) |
   color: var(--neon-emerald);
 }
 .node-state.cyan {
-  color: var(--neon-cyan);
+  color: var(--shift-cyan);
 }
 .node-state.amber {
   color: var(--neon-amber);
@@ -332,8 +332,8 @@ const activeMode = computed(() => modes.find((m) => m.id === props.modelValue) |
 .cap-list li {
   padding: 10px 12px;
   border-radius: 9px;
-  background: rgba(4, 7, 18, 0.72);
-  border: 1px solid rgba(0, 240, 255, 0.12);
+  background: rgba(2, 10, 17, 0.76);
+  border: 1px solid rgba(150, 230, 235, 0.14);
 }
 
 .cap-list b {
@@ -356,15 +356,15 @@ const activeMode = computed(() => modes.find((m) => m.id === props.modelValue) |
   flex-direction: column;
   justify-content: space-between;
   text-align: center;
-  border-color: rgba(168, 85, 247, 0.35);
+  border-color: rgba(86, 175, 222, 0.34);
 }
 
 .link-conduit.contested {
-  border-color: rgba(255, 224, 102, 0.45);
+  border-color: rgba(255, 193, 77, 0.45);
 }
 
 .link-conduit.resync {
-  border-color: rgba(0, 240, 255, 0.55);
+  border-color: rgba(88, 223, 255, 0.55);
 }
 
 .conduit-title {
@@ -373,7 +373,7 @@ const activeMode = computed(() => modes.find((m) => m.id === props.modelValue) |
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.1px;
-  color: var(--neon-cyan);
+  color: var(--shift-cyan);
   margin-bottom: 4px;
 }
 
@@ -399,14 +399,14 @@ const activeMode = computed(() => modes.find((m) => m.id === props.modelValue) |
   position: relative;
   height: 2px;
   width: 100%;
-  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet));
+  background: linear-gradient(90deg, var(--shift-cyan), var(--shift-blue));
   overflow: hidden;
 }
 
 .link-conduit.contested .track-line {
   background: repeating-linear-gradient(
     90deg,
-    rgba(255, 224, 102, 0.45) 0 6px,
+    rgba(255, 193, 77, 0.45) 0 6px,
     transparent 6px 14px
   );
 }
@@ -417,8 +417,8 @@ const activeMode = computed(() => modes.find((m) => m.id === props.modelValue) |
   width: 28px;
   height: 8px;
   border-radius: 99px;
-  background: var(--neon-cyan);
-  box-shadow: 0 0 12px var(--neon-cyan);
+  background: var(--shift-cyan);
+  box-shadow: 0 0 12px var(--shift-cyan);
 }
 
 .p-forward {
@@ -426,8 +426,8 @@ const activeMode = computed(() => modes.find((m) => m.id === props.modelValue) |
 }
 
 .p-reverse {
-  background: #c084fc;
-  box-shadow: 0 0 12px #c084fc;
+  background: var(--shift-sky);
+  box-shadow: 0 0 12px var(--shift-sky);
   animation: slideLeft 2.2s linear infinite;
 }
 
@@ -476,20 +476,20 @@ const activeMode = computed(() => modes.find((m) => m.id === props.modelValue) |
 
 .nominal-badge {
   color: var(--neon-emerald);
-  background: rgba(16, 245, 160, 0.1);
-  border: 1px solid rgba(16, 245, 160, 0.35);
+  background: rgba(62, 224, 138, 0.1);
+  border: 1px solid rgba(62, 224, 138, 0.35);
 }
 
 .sever-badge {
   color: var(--neon-amber);
-  background: rgba(255, 224, 102, 0.1);
-  border: 1px solid rgba(255, 224, 102, 0.4);
+  background: rgba(255, 193, 77, 0.1);
+  border: 1px solid rgba(255, 193, 77, 0.4);
 }
 
 .resync-badge {
-  color: var(--neon-cyan);
-  background: rgba(0, 240, 255, 0.12);
-  border: 1px solid rgba(0, 240, 255, 0.45);
+  color: var(--shift-cyan);
+  background: rgba(88, 223, 255, 0.12);
+  border: 1px solid rgba(88, 223, 255, 0.45);
 }
 
 .conduit-desc {
@@ -501,7 +501,7 @@ const activeMode = computed(() => modes.find((m) => m.id === props.modelValue) |
 
 .shared-schema {
   padding-top: 14px;
-  border-top: 1px solid rgba(168, 85, 247, 0.22);
+  border-top: 1px solid rgba(150, 230, 235, 0.16);
 }
 
 .shared-schema > span {
@@ -526,9 +526,9 @@ const activeMode = computed(() => modes.find((m) => m.id === props.modelValue) |
   font-size: 10px;
   padding: 3px 8px;
   border-radius: 5px;
-  background: rgba(139, 92, 246, 0.12);
-  border: 1px solid rgba(139, 92, 246, 0.3);
-  color: #e9d5ff;
+  background: rgba(86, 175, 222, 0.14);
+  border: 1px solid rgba(86, 175, 222, 0.32);
+  color: var(--text-ice);
 }
 
 @media (max-width: 1060px) {
